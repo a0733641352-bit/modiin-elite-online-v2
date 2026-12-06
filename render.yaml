@@ -1,5 +1,4 @@
 services:
-  # שרת ראשי - מסלול חינמי
   - type: web
     name: modiin-elite-web
     runtime: node
@@ -7,10 +6,9 @@ services:
     buildCommand: npm install && node migrations/run.js
     startCommand: node src/server.js
     envVars:
+      # יש להגדיר ב-Render את כתובת החיבור של Neon
       - key: DATABASE_URL
-        fromDatabase:
-          name: modiin-elite-db
-          property: connectionString
+        sync: false
       - key: NODE_ENV
         value: production
       - key: DB_SSL
@@ -19,10 +17,3 @@ services:
         value: Asia/Jerusalem
       - key: RUN_WORKER
         value: "true"
-
-databases:
-  # מסד נתונים חינמי של Render (מוגבל בזמן ובמשאבים)
-  - name: modiin-elite-db
-    plan: free
-    databaseName: modiin_elite
-    user: modiin_elite_user
