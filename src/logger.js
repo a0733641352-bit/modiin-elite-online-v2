@@ -48,9 +48,20 @@ async function logToDb(level, category, message, details = {}) {
 }
 
 const dbLogger = {
-  info: (category, message, details) => { logger.info(message, { category, ...details }); logToDb('info', category, message, details); },
-  warn: (category, message, details) => { logger.warn(message, { category, ...details }); logToDb('warn', category, message, details); },
-  error: (category, message, details) => { logger.error(message, { category, ...details }); logToDb('error', category, message, details); },
+  info: (category, message, details = {}) => {
+    logger.info(message, { category, ...details });
+    void logToDb('info', category, message, details);
+  },
+  warn: (category, message, details = {}) => {
+    logger.warn(message, { category, ...details });
+    void logToDb('warn', category, message, details);
+  },
+  error: (category, message, details = {}) => {
+    logger.error(message, { category, ...details });
+    void logToDb('error', category, message, details);
+  },
 };
 
-module.exports = { ...logger, db: dbLogger };
+// שומרים את מופע Winston עצמו כדי שפונקציות info/warn/error יישארו זמינות.
+logger.db = dbLogger;
+module.exports = logger;
