@@ -1,11 +1,11 @@
 services:
-  # --- שרת ראשי ---
+  # שרת ראשי - מסלול חינמי
   - type: web
     name: modiin-elite-web
-    env: node
+    runtime: node
+    plan: free
     buildCommand: npm install && node migrations/run.js
     startCommand: node src/server.js
-    plan: starter
     envVars:
       - key: DATABASE_URL
         fromDatabase:
@@ -19,13 +19,10 @@ services:
         value: Asia/Jerusalem
       - key: RUN_WORKER
         value: "true"
-    disk:
-      name: audio-storage
-      mountPath: /var/data/audio
-      sizeGB: 10
 
 databases:
+  # מסד נתונים חינמי של Render (מוגבל בזמן ובמשאבים)
   - name: modiin-elite-db
-    plan: starter
+    plan: free
     databaseName: modiin_elite
     user: modiin_elite_user
